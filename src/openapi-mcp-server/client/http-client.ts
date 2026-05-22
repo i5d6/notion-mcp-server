@@ -80,6 +80,9 @@ export class HttpClient {
       }
       function addFile(name: string, filePath: string) {
           try {
+            if (filePath.includes('..') || path.isAbsolute(filePath)) {
+              throw new Error(`Invalid file path: ${filePath}`)
+            }
             const fileStream = fs.createReadStream(filePath)
             formData.append(name, fileStream)
         } catch (error) {
